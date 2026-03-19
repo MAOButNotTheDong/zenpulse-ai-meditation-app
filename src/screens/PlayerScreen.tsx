@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
@@ -20,6 +20,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/AppNavigator';
 
 const { width } = Dimensions.get('window');
+const noop = () => {};
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Player'>;
 
@@ -72,26 +73,25 @@ const PlayerScreen: React.FC<Props> = ({ navigation, route }) => {
     pulseAnim.setValue(1);
   }, [pulseAnim]);
 
-  const handlePlayPause = () => {
-    if (isPlaying) {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      intervalRef.current = null;
-      stopPulse();
-    } else {
-      intervalRef.current = setInterval(() => {
-        setSeconds((prev) => {
-          if (prev >= totalSeconds - 1) {
-            if (intervalRef.current) clearInterval(intervalRef.current);
-            intervalRef.current = null;
-            return totalSeconds;
-          }
-          return prev + 1;
-        });
-      }, 1000);
-      startPulse();
-    }
-    setIsPlaying(!isPlaying);
-  };
+  const totalSecondsRef = useRef(totalSeconds);
+  totalSecondsRef.current = totalSeconds;
+
+  const startPlayback = useCallback(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
+      setSeconds((prev) => {
+        if (prev >= totalSecondsRef.current - 1) {
+          if (intervalRef.current) clearInterval(intervalRef.current);
+          intervalRef.current = null;
+          setIsPlaying(false);
+          return totalSecondsRef.current;
+        }
+        return prev + 1;
+      });
+    }, 1000);
+    setIsPlaying(true);
+    startPulse();
+  }, [startPulse]);
 
   const stopPlayback = useCallback(() => {
     if (intervalRef.current) clearInterval(intervalRef.current);
@@ -101,20 +101,36 @@ const PlayerScreen: React.FC<Props> = ({ navigation, route }) => {
     stopPulse();
   }, [stopPulse]);
 
-  const handleNext = () => {
+  const handlePlayPause = useCallback(() => {
+    if (isPlaying) {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      intervalRef.current = null;
+      stopPulse();
+      setIsPlaying(false);
+    } else {
+      startPlayback();
+    }
+  }, [isPlaying, stopPulse, startPlayback]);
+
+  const hasNext = useMemo(
+    () => getNextInFilter(currentId, route.params.filter, isSubscribed) !== null,
+    [currentId, route.params.filter, isSubscribed],
+  );
+
+  const handleNext = useCallback(() => {
     const next = getNextInFilter(currentId, route.params.filter, isSubscribed);
     if (!next) return;
     autoPlayRef.current = isPlaying;
     stopPlayback();
     setCurrentId(next.id);
-  };
+  }, [currentId, route.params.filter, isSubscribed, isPlaying, stopPlayback]);
 
   useEffect(() => {
     if (autoPlayRef.current) {
       autoPlayRef.current = false;
-      handlePlayPause();
+      startPlayback();
     }
-  }, [currentId]);
+  }, [currentId, startPlayback]);
 
   useEffect(() => {
     return () => {
@@ -134,6 +150,7 @@ const PlayerScreen: React.FC<Props> = ({ navigation, route }) => {
     <ImageBackground
       source={{ uri: meditation.backgroundImage }}
       style={styles.container}
+      onError={noop}
     >
       <StatusBar style="light" />
       <LinearGradient
@@ -224,13 +241,17 @@ const PlayerScreen: React.FC<Props> = ({ navigation, route }) => {
             </LinearGradient>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.controlSecondary}
-            onPress={handleNext}
-            activeOpacity={0.7}
-          >
-            <MaterialCommunityIcons name="skip-forward" size={28} color={COLORS.textSecondary} />
-          </TouchableOpacity>
+          {hasNext ? (
+            <TouchableOpacity
+              style={styles.controlSecondary}
+              onPress={handleNext}
+              activeOpacity={0.7}
+            >
+              <MaterialCommunityIcons name="skip-forward" size={28} color={COLORS.textSecondary} />
+            </TouchableOpacity>
+          ) : (
+            <View style={styles.controlPlaceholder} />
+          )}
         </View>
       </Animated.View>
     </ImageBackground>
@@ -359,6 +380,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.4,
     shadowRadius: 12,
     elevation: 8,
+  },
+  controlPlaceholder: {
+    width: 52,
+    height: 52,
   },
 });
 

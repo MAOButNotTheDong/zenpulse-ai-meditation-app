@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useCallback } from 'react';
+import React, { useState, useMemo, useRef, useCallback, memo } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,8 @@ import {
   Dimensions,
   LayoutChangeEvent,
   ImageBackground,
+  ImageErrorEventData,
+  NativeSyntheticEvent,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -19,10 +21,79 @@ import { MEDITATIONS, Meditation } from '../constants/meditations';
 import { TranslationKey } from '../constants/i18n';
 import { COLORS, SPACING, FONT_SIZES } from '../constants/theme';
 import AiMoodSection from '../components/AiMoodSection';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../navigation/AppNavigator';
 
 const { width } = Dimensions.get('window');
 const CARD_GAP = SPACING.md;
 const CARD_WIDTH = (width - SPACING.lg * 2 - CARD_GAP) / 2;
+
+const MeditationCard = memo(({ item, isLocked, onPress, t }: {
+  item: Meditation;
+  isLocked: boolean;
+  onPress: () => void;
+  t: (key: TranslationKey) => string;
+}) => {
+  const handleImageError = useCallback(
+    (_e: NativeSyntheticEvent<ImageErrorEventData>) => {
+      // Silently handle - gradient overlay still shows content
+    },
+    [],
+  );
+
+  return (
+    <TouchableOpacity
+      activeOpacity={isLocked ? 0.6 : 0.8}
+      onPress={onPress}
+      style={styles.cardWrapper}
+    >
+      <ImageBackground
+        source={{ uri: item.backgroundImage }}
+        style={[styles.card, isLocked && styles.cardLocked]}
+        imageStyle={styles.cardImage}
+        onError={handleImageError}
+      >
+        <LinearGradient
+          colors={
+            isLocked
+              ? ['rgba(20,15,35,0.85)', 'rgba(15,10,30,0.95)']
+              : ['rgba(15,5,32,0.4)', 'rgba(15,5,32,0.85)']
+          }
+          style={[StyleSheet.absoluteFill, { borderRadius: 20 }]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 1 }}
+        />
+        <Text style={styles.emoji}>{item.image}</Text>
+        {isLocked && (
+          <View style={styles.lockBadge}>
+            <MaterialCommunityIcons name="lock" size={14} color={COLORS.white} />
+          </View>
+        )}
+        <Text
+          style={[styles.cardTitle, isLocked && styles.textLocked]}
+          numberOfLines={2}
+        >
+          {t(item.titleKey)}
+        </Text>
+        <View style={styles.cardMeta}>
+          <MaterialCommunityIcons
+            name="clock-outline"
+            size={14}
+            color={isLocked ? COLORS.locked : COLORS.textMuted}
+          />
+          <Text style={[styles.cardDuration, isLocked && styles.textLocked]}>
+            {t(item.durationKey)}
+          </Text>
+        </View>
+        <View style={[styles.categoryBadge, isLocked && styles.categoryBadgeLocked]}>
+          <Text style={[styles.categoryText, isLocked && styles.textLocked]}>
+            {t(item.categoryKey)}
+          </Text>
+        </View>
+      </ImageBackground>
+    </TouchableOpacity>
+  );
+});
 
 const CATEGORIES: { key: TranslationKey | 'all'; labelKey: TranslationKey }[] = [
   { key: 'all', labelKey: 'catAll' },
@@ -34,9 +105,7 @@ const CATEGORIES: { key: TranslationKey | 'all'; labelKey: TranslationKey }[] = 
   { key: 'catGratitude', labelKey: 'catGratitude' },
 ];
 
-interface Props {
-  navigation: any;
-}
+type Props = NativeStackScreenProps<RootStackParamList, 'Main'>;
 
 const MeditationsScreen: React.FC<Props> = ({ navigation }) => {
   const insets = useSafeAreaInsets();
@@ -84,72 +153,10 @@ const MeditationsScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
-  const renderCard = (item: Meditation) => {
-    const isLocked = item.isPremium && !isSubscribed;
-
-    return (
-      <TouchableOpacity
-        key={item.id}
-        activeOpacity={isLocked ? 0.6 : 0.8}
-        onPress={() => handleCardPress(item)}
-        style={styles.cardWrapper}
-      >
-        <ImageBackground
-          source={{ uri: item.backgroundImage }}
-          style={[styles.card, isLocked && styles.cardLocked]}
-          imageStyle={styles.cardImage}
-        >
-          {/* Dark overlay */}
-          <LinearGradient
-            colors={
-              isLocked
-                ? ['rgba(20,15,35,0.85)', 'rgba(15,10,30,0.95)']
-                : ['rgba(15,5,32,0.4)', 'rgba(15,5,32,0.85)']
-            }
-            style={[StyleSheet.absoluteFill, { borderRadius: 20 }]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0, y: 1 }}
-          />
-
-          {/* Emoji */}
-          <Text style={styles.emoji}>{item.image}</Text>
-
-          {/* Lock icon */}
-          {isLocked && (
-            <View style={styles.lockBadge}>
-              <MaterialCommunityIcons name="lock" size={14} color={COLORS.white} />
-            </View>
-          )}
-
-          {/* Info */}
-          <Text
-            style={[styles.cardTitle, isLocked && styles.textLocked]}
-            numberOfLines={2}
-          >
-            {t(item.titleKey)}
-          </Text>
-
-          <View style={styles.cardMeta}>
-            <MaterialCommunityIcons
-              name="clock-outline"
-              size={14}
-              color={isLocked ? COLORS.locked : COLORS.textMuted}
-            />
-            <Text style={[styles.cardDuration, isLocked && styles.textLocked]}>
-              {t(item.durationKey)}
-            </Text>
-          </View>
-
-          {/* Category badge */}
-          <View style={[styles.categoryBadge, isLocked && styles.categoryBadgeLocked]}>
-            <Text style={[styles.categoryText, isLocked && styles.textLocked]}>
-              {t(item.categoryKey)}
-            </Text>
-          </View>
-        </ImageBackground>
-      </TouchableOpacity>
-    );
-  };
+  const cardPressHandlers = useMemo(
+    () => Object.fromEntries(MEDITATIONS.map((m) => [m.id, () => handleCardPress(m)])),
+    [isSubscribed, activeCategory],
+  );
 
   return (
     <View style={styles.container}>
@@ -225,9 +232,17 @@ const MeditationsScreen: React.FC<Props> = ({ navigation }) => {
           for (let i = 0; i < filteredMeditations.length; i += 2) {
             rows.push(filteredMeditations.slice(i, i + 2));
           }
-          return rows.map((row, rowIndex) => (
-            <View key={rowIndex} style={styles.row}>
-              {row.map((item) => renderCard(item))}
+          return rows.map((row) => (
+            <View key={row.map((m) => m.id).join('-')} style={styles.row}>
+              {row.map((item) => (
+                <MeditationCard
+                  key={item.id}
+                  item={item}
+                  isLocked={item.isPremium && !isSubscribed}
+                  onPress={cardPressHandlers[item.id]}
+                  t={t}
+                />
+              ))}
               {row.length === 1 && <View style={styles.cardWrapper} />}
             </View>
           ));

@@ -14,6 +14,8 @@ import { useSubscription } from '../context/SubscriptionContext';
 import { useLanguage } from '../context/LanguageContext';
 import { COLORS, SPACING, FONT_SIZES } from '../constants/theme';
 import { TranslationKey } from '../constants/i18n';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../navigation/AppNavigator';
 
 interface Benefit {
   icon: 'infinity' | 'brain' | 'moon-waning-crescent' | 'chart-line';
@@ -28,9 +30,7 @@ const BENEFITS: Benefit[] = [
   { icon: 'chart-line', titleKey: 'benefitProgress', subtitleKey: 'benefitProgressDesc' },
 ];
 
-interface Props {
-  navigation: any;
-}
+type Props = NativeStackScreenProps<RootStackParamList, 'Paywall'>;
 
 const PaywallScreen: React.FC<Props> = ({ navigation }) => {
   const insets = useSafeAreaInsets();

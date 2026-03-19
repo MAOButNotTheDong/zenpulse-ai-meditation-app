@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import {
   View,
   Text,
@@ -27,6 +27,7 @@ const AiMoodSection: React.FC = () => {
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(30)).current;
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const animateIn = useCallback(() => {
     fadeAnim.setValue(0);
@@ -46,12 +47,13 @@ const AiMoodSection: React.FC = () => {
   }, [fadeAnim, slideAnim]);
 
   const handleMoodSelect = (mood: Mood) => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setSelectedMood(mood);
     setResult(null);
     setIsLoading(true);
 
-    // Simulate AI generation delay
-    setTimeout(() => {
+    timeoutRef.current = setTimeout(() => {
+      timeoutRef.current = null;
       const lang = language === 'ru' ? 'ru' : 'en';
       const pool = affirmations[lang][mood];
       const randomIndex = Math.floor(Math.random() * pool.length);
@@ -62,9 +64,18 @@ const AiMoodSection: React.FC = () => {
   };
 
   const handleReset = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    timeoutRef.current = null;
     setSelectedMood(null);
     setResult(null);
+    setIsLoading(false);
   };
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   return (
     <View style={styles.container}>
