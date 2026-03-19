@@ -48,7 +48,7 @@ const PaywallScreen: React.FC<Props> = ({ navigation }) => {
       <StatusBar style="light" />
       <LinearGradient
         colors={['#0f0520', '#1a0a3e', '#2d1065', '#4c1d95']}
-        style={{ ...StyleSheet.absoluteFillObject }}
+        style={StyleSheet.absoluteFill}
         start={{ x: 0.5, y: 0 }}
         end={{ x: 0.5, y: 1 }}
       />
@@ -112,7 +112,7 @@ const PaywallScreen: React.FC<Props> = ({ navigation }) => {
                   ? ['rgba(124,58,237,0.3)', 'rgba(99,102,241,0.3)']
                   : ['rgba(35,24,69,0.6)', 'rgba(45,32,87,0.6)']
               }
-              style={StyleSheet.absoluteFillObject}
+              style={StyleSheet.absoluteFill}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
             />
@@ -146,7 +146,7 @@ const PaywallScreen: React.FC<Props> = ({ navigation }) => {
                   ? ['rgba(124,58,237,0.3)', 'rgba(99,102,241,0.3)']
                   : ['rgba(35,24,69,0.6)', 'rgba(45,32,87,0.6)']
               }
-              style={StyleSheet.absoluteFillObject}
+              style={StyleSheet.absoluteFill}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
             />

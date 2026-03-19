@@ -1,59 +1,61 @@
+import { TranslationKey } from './i18n';
+
 export interface Meditation {
   id: string;
-  title: string;
-  duration: string;
+  titleKey: TranslationKey;
+  durationKey: TranslationKey;
+  categoryKey: TranslationKey;
   image: string;
   isPremium: boolean;
-  category: string;
 }
 
 export const MEDITATIONS: Meditation[] = [
   {
     id: '1',
-    title: 'Утреннее пробуждение',
-    duration: '10 мин',
+    titleKey: 'medMorning',
+    durationKey: 'dur10',
+    categoryKey: 'catMorning',
     image: '🌅',
     isPremium: false,
-    category: 'Утро',
   },
   {
     id: '2',
-    title: 'Глубокое дыхание',
-    duration: '15 мин',
+    titleKey: 'medBreathing',
+    durationKey: 'dur15',
+    categoryKey: 'catBreathing',
     image: '🌬️',
     isPremium: false,
-    category: 'Дыхание',
   },
   {
     id: '3',
-    title: 'Снятие стресса',
-    duration: '20 мин',
+    titleKey: 'medStress',
+    durationKey: 'dur20',
+    categoryKey: 'catRelax',
     image: '🧘',
     isPremium: true,
-    category: 'Релакс',
   },
   {
     id: '4',
-    title: 'Фокус и концентрация',
-    duration: '15 мин',
+    titleKey: 'medFocus',
+    durationKey: 'dur15',
+    categoryKey: 'catFocus',
     image: '🎯',
     isPremium: true,
-    category: 'Фокус',
   },
   {
     id: '5',
-    title: 'Сон и расслабление',
-    duration: '30 мин',
+    titleKey: 'medSleep',
+    durationKey: 'dur30',
+    categoryKey: 'catSleep',
     image: '🌙',
     isPremium: true,
-    category: 'Сон',
   },
   {
     id: '6',
-    title: 'Благодарность',
-    duration: '10 мин',
+    titleKey: 'medGratitude',
+    durationKey: 'dur10',
+    categoryKey: 'catGratitude',
     image: '🙏',
     isPremium: true,
-    category: 'Благодарность',
   },
 ];

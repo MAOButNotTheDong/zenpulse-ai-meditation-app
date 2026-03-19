@@ -60,6 +60,11 @@ const translations = {
     aiChooseMood: 'Как вы себя чувствуете?',
     aiGenerate: 'Получить аффирмацию',
     aiLoading: 'Генерируем...',
+    aiMeditation: 'Мини-медитация',
+    aiTryAgain: 'Попробовать снова',
+    moodHappy: 'Радостно',
+    moodNeutral: 'Спокойно',
+    moodSad: 'Грустно',
 
     // General
     language: 'Язык',
@@ -123,6 +128,11 @@ const translations = {
     aiChooseMood: 'How are you feeling?',
     aiGenerate: 'Get Affirmation',
     aiLoading: 'Generating...',
+    aiMeditation: 'Mini Meditation',
+    aiTryAgain: 'Try Again',
+    moodHappy: 'Happy',
+    moodNeutral: 'Calm',
+    moodSad: 'Sad',
 
     // General
     language: 'Language',
