@@ -80,6 +80,7 @@ const MeditationsScreen: React.FC<Props> = ({ navigation }) => {
     }
     navigation.navigate('Player', {
       meditationId: item.id,
+      filter: activeCategory,
     });
   };
 

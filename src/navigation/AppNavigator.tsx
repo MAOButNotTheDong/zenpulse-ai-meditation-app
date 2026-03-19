@@ -10,6 +10,7 @@ export type RootStackParamList = {
   Main: undefined;
   Player: {
     meditationId: string;
+    filter: string;
   };
 };
 

@@ -13,7 +13,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLanguage } from '../context/LanguageContext';
-import { MEDITATIONS, getNextInCategory } from '../constants/meditations';
+import { useSubscription } from '../context/SubscriptionContext';
+import { MEDITATIONS, getNextInFilter } from '../constants/meditations';
 import { COLORS, SPACING, FONT_SIZES } from '../constants/theme';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/AppNavigator';
@@ -28,12 +29,14 @@ const PlayerScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const insets = useSafeAreaInsets();
   const { t } = useLanguage();
+  const { isSubscribed } = useSubscription();
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const autoPlayRef = useRef(false);
 
   const durationText = t(meditation.durationKey);
   const totalMinutes = parseInt(durationText, 10) || 10;
@@ -99,11 +102,19 @@ const PlayerScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [stopPulse]);
 
   const handleNext = () => {
-    const next = getNextInCategory(currentId, meditation.categoryKey);
+    const next = getNextInFilter(currentId, route.params.filter, isSubscribed);
     if (!next) return;
+    autoPlayRef.current = isPlaying;
     stopPlayback();
     setCurrentId(next.id);
   };
+
+  useEffect(() => {
+    if (autoPlayRef.current) {
+      autoPlayRef.current = false;
+      handlePlayPause();
+    }
+  }, [currentId]);
 
   useEffect(() => {
     return () => {

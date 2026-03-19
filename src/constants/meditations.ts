@@ -103,10 +103,17 @@ export const MEDITATIONS: Meditation[] = [
   },
 ];
 
-/** Get the next meditation in the same category (cyclic) */
-export function getNextInCategory(currentId: string, categoryKey: string): Meditation | null {
-  const sameCat = MEDITATIONS.filter((m) => m.categoryKey === categoryKey);
-  const idx = sameCat.findIndex((m) => m.id === currentId);
-  if (sameCat.length <= 1) return null;
-  return sameCat[(idx + 1) % sameCat.length];
+/** Get the next meditation (cyclic), skipping premium if not subscribed */
+export function getNextInFilter(currentId: string, filter: string, isSubscribed = true): Meditation | null {
+  const list = filter === 'all'
+    ? MEDITATIONS
+    : MEDITATIONS.filter((m) => m.categoryKey === filter);
+  const idx = list.findIndex((m) => m.id === currentId);
+  if (idx === -1) return null;
+
+  for (let i = 1; i < list.length; i++) {
+    const next = list[(idx + i) % list.length];
+    if (isSubscribed || !next.isPremium) return next;
+  }
+  return null;
 }
