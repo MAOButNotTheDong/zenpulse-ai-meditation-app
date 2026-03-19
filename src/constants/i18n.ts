@@ -40,8 +40,13 @@ const translations = {
     medFocus: 'Фокус и концентрация',
     medSleep: 'Сон и расслабление',
     medGratitude: 'Благодарность',
+    medBodyScan: 'Сканирование тела',
+    medSelfLove: 'Любовь к себе',
+    medEnergy: 'Заряд энергии',
+    medAnxiety: 'Снятие тревоги',
 
     // Categories
+    catAll: 'Все',
     catMorning: 'Утро',
     catBreathing: 'Дыхание',
     catRelax: 'Релакс',
@@ -50,9 +55,11 @@ const translations = {
     catGratitude: 'Благодарность',
 
     // Durations
+    dur5: '5 мин',
     dur10: '10 мин',
     dur15: '15 мин',
     dur20: '20 мин',
+    dur25: '25 мин',
     dur30: '30 мин',
 
     // AI
@@ -65,6 +72,11 @@ const translations = {
     moodHappy: 'Радостно',
     moodNeutral: 'Спокойно',
     moodSad: 'Грустно',
+
+    // Player
+    playerStart: 'Начать',
+    playerPause: 'Пауза',
+    playerResume: 'Продолжить',
 
     // General
     language: 'Язык',
@@ -108,8 +120,13 @@ const translations = {
     medFocus: 'Focus & Concentration',
     medSleep: 'Sleep & Relaxation',
     medGratitude: 'Gratitude',
+    medBodyScan: 'Body Scan',
+    medSelfLove: 'Self-Love',
+    medEnergy: 'Energy Boost',
+    medAnxiety: 'Anxiety Relief',
 
     // Categories
+    catAll: 'All',
     catMorning: 'Morning',
     catBreathing: 'Breathing',
     catRelax: 'Relax',
@@ -118,9 +135,11 @@ const translations = {
     catGratitude: 'Gratitude',
 
     // Durations
+    dur5: '5 min',
     dur10: '10 min',
     dur15: '15 min',
     dur20: '20 min',
+    dur25: '25 min',
     dur30: '30 min',
 
     // AI
@@ -133,6 +152,11 @@ const translations = {
     moodHappy: 'Happy',
     moodNeutral: 'Calm',
     moodSad: 'Sad',
+
+    // Player
+    playerStart: 'Start',
+    playerPause: 'Pause',
+    playerResume: 'Resume',
 
     // General
     language: 'Language',
