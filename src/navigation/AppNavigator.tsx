@@ -1,9 +1,17 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import PaywallScreen from '../screens/PaywallScreen';
 import MeditationsScreen from '../screens/MeditationsScreen';
 import PlayerScreen from '../screens/PlayerScreen';
+
+const DarkNavTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    background: '#0f0a1e',
+  },
+};
 
 export type RootStackParamList = {
   Paywall: undefined;
@@ -18,12 +26,13 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const AppNavigator: React.FC = () => {
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={DarkNavTheme}>
       <Stack.Navigator
         initialRouteName="Paywall"
         screenOptions={{
           headerShown: false,
-          animation: 'fade',
+          animation: 'none',
+          contentStyle: { backgroundColor: '#0f0a1e' },
         }}
       >
         <Stack.Screen name="Paywall" component={PaywallScreen} />

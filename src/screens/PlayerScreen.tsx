@@ -148,7 +148,7 @@ const PlayerScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <ImageBackground
-      source={{ uri: meditation.backgroundImage }}
+      source={meditation.backgroundImage}
       style={styles.container}
       onError={noop}
     >

@@ -26,9 +26,11 @@
         "usesNonExemptEncryption": false
       }
     },
+    "backgroundColor": "#0f0a1e",
     "android": {
       "package": "com.zenpulse.meditation",
       "versionCode": 1,
+      "backgroundColor": "#0f0a1e",
       "adaptiveIcon": {
         "backgroundColor": "#0f0a1e",
         "foregroundImage": "./assets/android-icon-foreground.png",

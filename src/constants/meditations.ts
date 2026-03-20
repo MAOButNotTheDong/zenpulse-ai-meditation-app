@@ -1,4 +1,5 @@
 import { TranslationKey } from './i18n';
+import { ImageSourcePropType } from 'react-native';
 
 export interface Meditation {
   id: string;
@@ -6,7 +7,7 @@ export interface Meditation {
   durationKey: TranslationKey;
   categoryKey: TranslationKey;
   image: string;
-  backgroundImage: string;
+  backgroundImage: ImageSourcePropType;
   isPremium: boolean;
 }
 
@@ -17,7 +18,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur10',
     categoryKey: 'catMorning',
     image: '🌅',
-    backgroundImage: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/morning.jpg'),
     isPremium: false,
   },
   {
@@ -26,7 +27,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur15',
     categoryKey: 'catBreathing',
     image: '🌬️',
-    backgroundImage: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/breathing.jpg'),
     isPremium: false,
   },
   {
@@ -35,7 +36,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur20',
     categoryKey: 'catRelax',
     image: '🧘',
-    backgroundImage: 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/stress.jpg'),
     isPremium: true,
   },
   {
@@ -44,7 +45,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur15',
     categoryKey: 'catFocus',
     image: '🎯',
-    backgroundImage: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/focus.jpg'),
     isPremium: true,
   },
   {
@@ -53,7 +54,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur30',
     categoryKey: 'catSleep',
     image: '🌙',
-    backgroundImage: 'https://images.unsplash.com/photo-1507400492013-162706c8c05e?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/sleep.jpg'),
     isPremium: true,
   },
   {
@@ -62,7 +63,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur10',
     categoryKey: 'catGratitude',
     image: '🙏',
-    backgroundImage: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/gratitude.jpg'),
     isPremium: true,
   },
   {
@@ -71,7 +72,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur20',
     categoryKey: 'catRelax',
     image: '🫧',
-    backgroundImage: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/bodyscan.jpg'),
     isPremium: true,
   },
   {
@@ -80,7 +81,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur15',
     categoryKey: 'catGratitude',
     image: '💖',
-    backgroundImage: 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/selflove.jpg'),
     isPremium: false,
   },
   {
@@ -89,7 +90,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur5',
     categoryKey: 'catMorning',
     image: '⚡',
-    backgroundImage: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/energy.jpg'),
     isPremium: true,
   },
   {
@@ -98,7 +99,7 @@ export const MEDITATIONS: Meditation[] = [
     durationKey: 'dur25',
     categoryKey: 'catBreathing',
     image: '🌊',
-    backgroundImage: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&h=450&fit=crop',
+    backgroundImage: require('../../assets/meditations/anxiety.jpg'),
     isPremium: true,
   },
 ];

@@ -48,7 +48,7 @@ const MeditationCard = memo(({ item, isLocked, onPress, t }: {
       style={styles.cardWrapper}
     >
       <ImageBackground
-        source={{ uri: item.backgroundImage }}
+        source={item.backgroundImage}
         style={[styles.card, isLocked && styles.cardLocked]}
         imageStyle={styles.cardImage}
         onError={handleImageError}
