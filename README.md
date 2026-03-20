@@ -13,3 +13,7 @@ React Navigation v7 (`createNativeStackNavigator`) с кастомной тём�
 ### StatusBar
 
 `<StatusBar style="light" />` на всех экранах + `backgroundColor: "#0f0a1e"` в `app.json` для iOS и Android — единый тёмный фон от момента запуска.
+
+## Скринкасты
+
+Видео процесса разработки и демонстрация работы на телефоне: [Google Drive](https://drive.google.com/drive/folders/1Bd4QKx9hUrV9VKw6-9U86N_rjKkKs9sl?usp=drive_link)
